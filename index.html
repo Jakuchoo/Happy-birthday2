@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İyi ki Doğdun!</title>
+    <title>İyi ki Doğdun iyi ki varsin pyensim benim🥺😘</title>
     <style>
         * {
             margin: 0;
@@ -61,7 +61,7 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
 
-        /* SAHNE VE MASA KATMANLARI */
+        /* SAHNE */
         .stage {
             position: relative;
             display: flex;
@@ -71,168 +71,30 @@
             flex-grow: 1;
         }
 
-        /* Ahşap Masa (En Arka - Z: 1) */
-        .wood-table {
-            position: absolute;
-            bottom: 15%;
-            width: 360px;
-            height: 120px;
-            background: radial-gradient(ellipse at center, #eedac5 0%, #cfa37b 70%, #9e6f48 100%);
-            border-radius: 50%;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-            z-index: 1;
-        }
-
-        /* TABAK VE PASTA KUTUSU (Z: 10) */
         .cake-wrapper {
             position: relative;
             z-index: 10;
             cursor: pointer;
             display: flex;
-            flex-direction: column;
+            justify-content: center;
             align-items: center;
-            margin-bottom: 20px;
+            width: 320px;
+            height: 320px;
         }
 
-        /* Düzeltilmiş Tabak (Pastanın Altında Kalacak Şekilde Yerleşti) */
-        .plate {
-            width: 260px;
-            height: 70px;
-            background: #fffdfa;
-            border-radius: 50%;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.25), inset 0 0 0 3px #d4af37, inset 0 0 0 6px #fff;
-            position: relative;
-            margin-top: -35px; /* Pastanın altına oturmasını sağlar */
-            z-index: 2;
-        }
-
-        /* PASTA GÖVDESİ (Tabağın Üstünde - Z: 3) */
-        .cake-body {
-            position: relative;
-            width: 200px;
-            height: 130px;
-            background: linear-gradient(135deg, #4d230d 0%, #2a1104 100%);
-            border-radius: 15px 15px 10px 10px;
-            box-shadow: inset 0 4px 10px rgba(255,255,255,0.2), 0 8px 15px rgba(0,0,0,0.3);
-            z-index: 3;
-        }
-
-        /* Ortadaki Taze Krem Katmanı */
-        .cream-layer {
-            position: absolute;
-            top: 55px;
-            width: 100%;
-            height: 14px;
-            background: #ffffff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }
-
-        /* Alt Kek Katmanı */
-        .cake-bottom {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            height: 45px;
-            background: #2b160a;
-            border-radius: 0 0 10px 10px;
-            box-shadow: inset 0 -4px 8px rgba(0,0,0,0.6);
-        }
-
-        /* Üst Süsler */
-        .toppings {
-            position: absolute;
-            top: -20px;
-            width: 100%;
-            height: 40px;
-            z-index: 4;
-        }
-
-        .whipped-cream {
-            position: absolute;
-            left: 20px;
-            top: -10px;
-            width: 45px;
-            height: 40px;
-            background: radial-gradient(circle at 30% 30%, #ffffff, #e6e6e6);
-            border-radius: 80% 20% 50% 50%;
-            transform: rotate(-15deg);
-        }
-
-        .choco-bar {
-            position: absolute;
-            right: 35px;
-            top: -18px;
-            width: 38px;
-            height: 30px;
-            background: #2b1306;
-            border: 2px solid #4a2511;
-            border-radius: 4px;
-            transform: rotate(15deg);
-        }
-
-        .choco-rosette {
-            position: absolute;
-            right: 15px;
-            top: -5px;
-            width: 38px;
-            height: 35px;
-            background: radial-gradient(circle at 40% 40%, #5a2e16, #2d1407);
-            border-radius: 50%;
-        }
-
-        /* MUMLAR */
-        .candles {
-            position: absolute;
-            top: -45px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 16px;
-            z-index: 20;
-        }
-
-        .candle {
-            width: 10px;
-            height: 40px;
-            background: repeating-linear-gradient(
-                -45deg,
-                #8a2be2,
-                #8a2be2 5px,
-                #ffffff 5px,
-                #ffffff 9px
-            );
-            border-radius: 3px;
-            position: relative;
-        }
-
-        .wick {
-            position: absolute;
-            top: -5px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 5px;
-            background: #222;
-        }
-
+        /* SVG SÜSLEMELERİ VE ALEV AŞAMALARI */
         .flame {
-            position: absolute;
-            top: -18px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 11px;
-            height: 18px;
-            background: radial-gradient(ellipse at bottom, #ffffff 0%, #ffea00 25%, #ff6a00 60%, rgba(255,0,0,0) 100%);
-            border-radius: 50% 50% 20% 20%;
-            box-shadow: 0 -2px 8px #ffea00, 0 -4px 15px #ff4500;
-            animation: flicker 0.1s infinite alternate;
+            transform-origin: center bottom;
+            animation: flicker 0.15s infinite alternate ease-in-out;
         }
 
-        .flame.off { display: none; }
+        .flame.off {
+            display: none;
+        }
 
         @keyframes flicker {
-            0% { transform: translateX(-50%) scale(1) rotate(-1deg); }
-            100% { transform: translateX(-50%) scale(1.08) rotate(1deg); }
+            0% { transform: scale(1) rotate(-1deg); }
+            100% { transform: scale(1.1) rotate(1deg); }
         }
 
         /* ALT METİN */
@@ -274,31 +136,74 @@
     </div>
 
     <div class="stage">
-        <!-- Arka Plandaki Masa -->
-        <div class="wood-table"></div>
-
-        <!-- Pasta ve Tabak Grubu -->
         <div class="cake-wrapper" id="cake" onclick="blowCandles()">
-            <!-- Mumlar -->
-            <div class="candles">
-                <div class="candle"><div class="wick"></div><div class="flame" id="flame1"></div></div>
-                <div class="candle"><div class="wick"></div><div class="flame" id="flame2"></div></div>
-                <div class="candle"><div class="wick"></div><div class="flame" id="flame3"></div></div>
-            </div>
+            <!-- YENİ VEKTOREL KUSURSUZ ÇİKOLATALI PASTA -->
+            <svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- MASA GÖLGESİ -->
+                <ellipse cx="150" cy="260" rx="130" ry="25" fill="#a06e46" opacity="0.6"/>
+                
+                <!-- TABAK -->
+                <ellipse cx="150" cy="240" rx="120" ry="30" fill="#E6E6E6"/>
+                <ellipse cx="150" cy="238" rx="110" ry="25" fill="#FFFFFF"/>
+                <ellipse cx="150" cy="238" rx="100" ry="20" fill="#F0F0F0" stroke="#D4AF37" stroke-width="2"/>
 
-            <!-- Pasta Gövdesi -->
-            <div class="cake-body">
-                <div class="toppings">
-                    <div class="whipped-cream"></div>
-                    <div class="choco-bar"></div>
-                    <div class="choco-rosette"></div>
-                </div>
-                <div class="cream-layer"></div>
-                <div class="cake-bottom"></div>
-            </div>
+                <!-- PASTA ALT KAT (ÇİKOLATA) -->
+                <path d="M60 170 C60 170 60 220 150 220 C240 220 240 170 240 170 L240 130 L60 130 Z" fill="#3D1C06"/>
+                <ellipse cx="150" cy="130" rx="90" ry="25" fill="#522B0C"/>
 
-            <!-- Tabak (Pastanın Altına Düzgünce Yerleşir) -->
-            <div class="plate"></div>
+                <!-- KREMA KATMANI (ORTA) -->
+                <path d="M60 165 C90 175 120 175 150 175 C180 175 210 175 240 165 C240 170 240 173 240 173 C210 183 180 183 150 183 C120 183 90 183 60 173 Z" fill="#FFF8F0"/>
+
+                <!-- AKAN ÇİKOLATA SOSU (GANAJ) -->
+                <path d="M60 130 
+                         C 70 145, 75 155, 80 140 
+                         C 85 130, 95 160, 105 145 
+                         C 115 130, 125 150, 135 135 
+                         C 145 120, 155 165, 165 140 
+                         C 175 125, 185 150, 195 135 
+                         C 205 120, 215 155, 225 135 
+                         C 235 120, 240 130, 240 130
+                         C 240 150, 150 160, 60 130 Z" fill="#240F03"/>
+
+                <!-- ÜST SÜSLEMELER (ÇİKOLATA TOPLARI VE KREMA) -->
+                <circle cx="100" cy="120" r="12" fill="#240F03"/>
+                <circle cx="200" cy="120" r="12" fill="#240F03"/>
+                <path d="M140 115 C140 105 160 105 160 115 C160 125 140 125 140 115 Z" fill="#FFF8F0"/>
+                
+                <!-- MUMLAR -->
+                <!-- Mum 1 -->
+                <rect x="105" y="60" width="10" height="45" rx="3" fill="#9B51E0"/>
+                <line x1="105" y1="70" x2="115" y2="75" stroke="#FFF" stroke-width="3"/>
+                <line x1="105" y1="85" x2="115" y2="90" stroke="#FFF" stroke-width="3"/>
+                <line x1="110" y1="60" x2="110" y2="53" stroke="#000" stroke-width="2"/>
+                <!-- Alev 1 -->
+                <g class="flame" id="flame1">
+                    <path d="M110 38 C105 46 107 53 110 53 C113 53 115 46 110 38 Z" fill="#FF9900"/>
+                    <path d="M110 43 C108 47 109 51 110 51 C111 51 112 47 110 43 Z" fill="#FFCC00"/>
+                </g>
+
+                <!-- Mum 2 -->
+                <rect x="145" y="50" width="10" height="45" rx="3" fill="#9B51E0"/>
+                <line x1="145" y1="60" x2="155" y2="65" stroke="#FFF" stroke-width="3"/>
+                <line x1="145" y1="75" x2="155" y2="80" stroke="#FFF" stroke-width="3"/>
+                <line x1="150" y1="50" x2="150" y2="43" stroke="#000" stroke-width="2"/>
+                <!-- Alev 2 -->
+                <g class="flame" id="flame2">
+                    <path d="M150 28 C145 36 147 43 150 43 C153 43 155 36 150 28 Z" fill="#FF9900"/>
+                    <path d="M150 33 C148 37 149 41 150 41 C151 41 152 37 150 33 Z" fill="#FFCC00"/>
+                </g>
+
+                <!-- Mum 3 -->
+                <rect x="185" y="60" width="10" height="45" rx="3" fill="#9B51E0"/>
+                <line x1="185" y1="70" x2="195" y2="75" stroke="#FFF" stroke-width="3"/>
+                <line x1="185" y1="85" x2="195" y2="90" stroke="#FFF" stroke-width="3"/>
+                <line x1="190" y1="60" x2="190" y2="53" stroke="#000" stroke-width="2"/>
+                <!-- Alev 3 -->
+                <g class="flame" id="flame3">
+                    <path d="M190 38 C185 46 187 53 190 53 C193 53 195 46 190 38 Z" fill="#FF9900"/>
+                    <path d="M190 43 C188 47 189 51 190 51 C191 51 192 47 190 43 Z" fill="#FFCC00"/>
+                </g>
+            </svg>
         </div>
     </div>
 
@@ -433,7 +338,7 @@
             const cake = document.getElementById('cake');
             const rect = cake.getBoundingClientRect();
             const startX = rect.left + rect.width / 2;
-            const startY = rect.top + 10;
+            const startY = rect.top + 80;
 
             for (let i = 0; i < count; i++) {
                 const particle = document.createElement('div');
